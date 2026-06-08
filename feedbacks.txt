@@ -1,0 +1,47 @@
+[
+    {
+        "name": "Aghunik",
+        "emal": "aghuniksahakyan@yandex.ru",
+        "subject": "Предложение",
+        "message": "frhkl;\/gbl,l kjfgkll;iknoibfg,mjbhml;kjkodfjiogbfu9ioujfiojkl\/j\/fgbjhio;ujhklmsfklopipo90adfipo';k;'plsfk;lfpf;oikagddjhiupo;\/jkpv ;[ok hijyuilyhidafjsiodfsgbjhi8ui97f89arqep'o0a0dfuo98uiosdfpip[adfoi9o08rqae78u[;0'asgro0\\=[q-E0WP9IO00['P-RSE]=\\-GRHUIYAtiDAWOSDFF",
+        "rating": "5",
+        "ip": "::1",
+        "created_at": "2026-06-08 11:25:17"
+    },
+    {
+        "name": "Aghunik",
+        "emal": "aghuniksahakyan@yandex.ru",
+        "subject": "Вопрос",
+        "message": "Приветствую! Мне очень понравился ваш сайт. Было бы здорово добавить темную тему для удобства чтения в ночное время. Жду обратной связи!",
+        "rating": "4",
+        "ip": "::1",
+        "created_at": "2026-06-08 11:26:53"
+    },
+    {
+        "name": "aghuniksahakyan",
+        "emal": "aghuniksahakyan@yandex.ru",
+        "subject": "Вопрос",
+        "message": "Повседневная практика показывает, что реализация намеченных плановых заданий в значительной степени обуславливает",
+        "rating": "5",
+        "ip": "::1",
+        "created_at": "2026-06-08 11:32:50"
+    },
+    {
+        "name": "Aghunik",
+        "emal": "aghuniksahakyanyandex.ru",
+        "subject": "Вопрос",
+        "message": "Повседневная практика показывает, что реализация намеченных плановых заданий в значительной степени обуславливает",
+        "rating": "5",
+        "ip": "::1",
+        "created_at": "2026-06-08 11:33:51"
+    },
+    {
+        "name": "Aghunik",
+        "emal": "aghuniksahakyan@yandex.ru",
+        "subject": "Вопрос",
+        "message": "if (empty($email)) {\r\n    $errors[] = \"Поле 'Email' не должно быть пустым.\";\r\n} elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {\r\n    $errors[] = \"Введите корректный адрес электронной почты.\";\r\n}",
+        "rating": "5",
+        "ip": "::1",
+        "created_at": "2026-06-08 11:36:51"
+    }
+]
