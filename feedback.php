@@ -7,11 +7,17 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $errors = [];
 $success = false;
 
-$name = isset($_POST['name']) ? trim($_POST['name']) : '';
-$email = isset($_POST['email']) ? trim($_POST['email']) : '';
-$subject = isset($_POST['subject']) ? trim($_POST['subject']) : '';
-$message = isset($_POST['message']) ? trim($_POST['message']) : '';
-$rating = isset($_POST['rating']) ? trim($_POST['rating']) : 0;
+$clean_name = '';
+$clean_email = '';
+$clean_subject = '';
+$clean_message = '';
+$clean_rating = 5;
+
+$name = isset($_POST['name']) ? trim((string)$_POST['name']) : '';
+$email = isset($_POST['email']) ? trim((string)$_POST['email']) : '';
+$subject = isset($_POST['subject']) ? trim((string)$_POST['subject']) : '';
+$message = isset($_POST['message']) ? trim((string)$_POST['message']) : '';
+$rating = isset($_POST['rating']) ? (int)$_POST['rating'] : 0;
 
 if (empty($name)) {
     $errors[] = "Поле 'Имя' не должно быть пустым.";
@@ -36,9 +42,15 @@ if (empty($name)) {
  }
 
  if (empty($errors)) {
+    $clean_name = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+    $clean_email = htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
+    $clean_subject = htmlspecialchars($subject, ENT_QUOTES, 'UTF-8');
+    $clean_message = htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
+    $clean_rating = $rating;
+
     $feedback_entry = [
         'name' => $name,
-        'emal' => $email,
+        'email' => $email,
         'subject' => $subject,
         'message' => $message,
         'rating' => $rating,
@@ -56,9 +68,17 @@ if (empty($name)) {
     }
 
     $all_feedbacks[] = $feedback_entry;
-    file_put_contents('feedbacks.txt', json_encode($all_feedbacks, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
-    $success = true;
+    $json_data = json_encode($all_feedbacks, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    if (file_put_contents('feedbacks.txt', $json_data, LOCK_EX) !== false) {
+        $success = true;
+    } else {
+        $errors[] = "Не удалось сохранить сообщение. Попробуйте позже.";
+    }
  }
+
+ function escape(string $value): string {
+    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+}
 ?>
 
 <!DOCTYPE html>
@@ -71,13 +91,13 @@ if (empty($name)) {
 <body>
     <?php if ($success): ?>
         <div style="background: #d4edda; border: 1px solid #c3e6cb; padding: 15px; max-width: 600px; font-family: sans-serif;">
-            <h2 style="color: #155724; margin-top: 0;">✅ Спасибо за обращение, <?php echo htmlspecialchars($name); ?>!</h2>
+            <h2 style="color: #155724; margin-top: 0;">✅ Спасибо за обращение, <?php echo $clean_name; ?>!</h2>
             <p>Ваше сообщение успешно получено администратором.</p>
             <hr>
-            <p><strong>Ваш Email:</strong><?php echo htmlspecialchars($email); ?></p>
-            <p><strong>Тема:</strong> <?php echo htmlspecialchars($subject); ?></p>
-            <p><strong>Оценка:</strong> <?php echo str_repeat('⭐', $rating); ?></p>
-            <p><strong>Текст сообщения:</strong><br><?php echo nl2br(htmlspecialchars($message)); ?></p>
+            <p><strong>Ваш Email:</strong><?php echo $clean_email; ?></p>
+            <p><strong>Тема:</strong> <?php echo $clean_subject; ?></p>
+            <p><strong>Оценка:</strong> <?php echo str_repeat('⭐', $clean_rating); ?></p>
+            <p><strong>Текст сообщения:</strong><br><?php echo nl2br($clean_message); ?></p>
         </div>
         <p><a href="index.php">← Написать еще одно сообщение</a></p>
     <?php else: ?>
@@ -85,7 +105,7 @@ if (empty($name)) {
             <h2 style="margin-top: 0;">❌ Ошибка отправки формы</h2>
             <ul>
                 <?php foreach ($errors as $error): ?>
-                    <li><?php echo htmlspecialchars($error); ?></li>
+                    <li><?php echo escape($error); ?></li>
                 <?php endforeach; ?>
             </ul>
             <p><a href="index.php" style="color: #721c24; font-weight: bold;">Вернуться назад и исправить</a></p>
